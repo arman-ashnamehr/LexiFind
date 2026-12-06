@@ -6,40 +6,55 @@ Use pragmatic Clean Architecture inside one Gradle application module. Keep doma
 
 ## Proposed package layout
 
-    com.lexifind
-      app/                 Application, activity, navigation, app-level UI
-      core/database/       Room database, entities, DAOs, migrations
-      core/media/          MediaStore queries, URI and permission adapters
-      core/image/          Decode/scale and OCR interfaces/adapters
-      core/common/         Dispatchers, clocks, result/error primitives
-      core/designsystem/   Shared Compose theme and components
-      feature/onboarding/  Permission explanation and setup status
-      feature/gallery/     Indexed collection and scan controls
-      feature/search/      Query, ranking presentation, result details
-      feature/settings/    Privacy, index management, diagnostics
-      domain/model/        Framework-independent models
-      domain/repository/   Repository contracts
-      domain/usecase/      Indexing and search use cases
-      data/repository/     Repository implementations / coordination
-      worker/              WorkManager entry points and scheduling
-      di/                  Hilt bindings and component setup
+    com.lexifind.app
+      MainActivity.kt
+      core/
+        common/            Shared Kotlin utilities and dispatcher abstractions
+        database/          Room database setup, entities, DAOs, migrations
+        designsystem/      Shared Compose theme and reusable UI
+        navigation/        App navigation graph and route definitions
+        permissions/       Android permission state/request integration
+      data/
+        local/             Local database access and persistence mapping
+        media/             MediaStore queries and content URI access
+        repository/        Implementations of domain repository contracts
+        preferences/       Local user settings/preferences
+      domain/
+        model/             Framework-independent product models
+        repository/        Contracts consumed by use cases/features
+        usecase/           Search, discovery, and indexing rules
+      processing/
+        scanner/           Image discovery and reconciliation
+        ocr/               On-device OCR adapter and result mapping
+        indexing/          Per-image indexing coordination/state transitions
+        workers/           WorkManager entry points calling domain use cases
+      feature/
+        home/              Home screen and its presentation state
+        search/            Query/results UI and presentation state
+        gallery/           Indexed image collection and scan controls
+        image/             Image detail/preview UI
+        vocabulary/        Vocabulary-oriented presentation and behavior
+        settings/          Privacy, permissions, and index management UI
+      di/                  Dependency graph wiring (introduced in 1.3)
 
-This is a starting map, not a mandate to create empty packages. Domain code may be grouped within features when that keeps ownership clear; avoid duplicate abstractions without a tested use case.
+This is the approved package map, not a requirement to create empty source directories. At the end of Milestone 1.2, actual code uses core/designsystem and feature/home; other packages are created when a real class or interface belongs there. Keep app/src/main/res, AndroidManifest.xml, app/src/test, and app/src/androidTest in their conventional Android locations.
 
 ## Responsibilities and dependencies
 
-- Presentation (Compose): renders state, forwards user intent, owns no OCR/database policy.
-- Domain: search/indexing rules and interfaces; Kotlin types and coroutine abstractions only where useful.
-- Data: coordinates Room and MediaStore, maps persistence to domain models, applies idempotent update rules.
-- Image processing: opens a granted content URI, bounds decode size, invokes on-device OCR, returns structured output; never edits source media.
-- Worker: durable orchestration boundary for long-running/bulk indexing. It invokes domain use cases and reports progress; it is not the business-rule owner.
-- DI: Hilt bindings connect interfaces to implementations and make test substitutions possible.
+- **Presentation/features:** Compose screens and screen state render domain results and forward user actions. Features do not query Room or MediaStore or invoke OCR directly.
+- **Domain:** models, repository contracts, and use cases express product rules. Domain avoids Android framework types such as Context, Uri, ContentResolver, Activity, and WorkManager classes so core behavior remains JVM-testable and platform-independent.
+- **Data:** local persistence, MediaStore, and preferences adapters provide data. Repository implementations map those sources to domain models and fulfill interfaces declared in domain/repository.
+- **Processing:** scanner, OCR, and indexing coordinate image work. Processing consumes media through platform adapters, applies bounded work and state transitions, and persists through domain contracts; workers are Android entry points that invoke use cases rather than owning business policy.
+- **Core:** shared infrastructure used across features. Android-specific permission integration stays behind a boundary; domain receives simple permission/access values rather than Android permission APIs.
+- **DI:** the composition root wires implementations to interfaces in Milestone 1.3. Hilt is intentionally not part of Milestone 1.2.
 
-Dependencies point inward: UI/worker call use cases; use cases depend on repository/processor contracts; adapters implement them. Room, MediaStore, ML Kit, WorkManager, and Compose stay outside domain rules.
+Dependencies point inward: feature and processing entry points call domain use cases; data and platform-processing adapters implement domain contracts. Domain depends only on Kotlin-level code. Compose, Android framework APIs, Room, MediaStore, ML Kit, WorkManager, and DI frameworks stay outside domain rules.
+
+Feature packages group related code inside one Gradle module; they do not create independent Gradle compilation, dependency, or publication boundaries. This is similar to grouping a Next.js feature's components and logic under a folder, but Kotlin packages do not automatically define routes. Compose navigation will connect screens explicitly when navigation is introduced.
 
 ## Main data flow
 
-User grants media access -> MediaStore discovery -> image candidate -> durable index state in Room -> WorkManager schedules unique work -> content URI decode -> on-device OCR -> normalized text and search rows -> Room transaction/checkpoint -> offline query -> ranked result IDs -> MediaStore URI loads thumbnail/full image in UI.
+User grants media access -> MediaStore discovery -> image candidate -> durable index state in Room -> WorkManager schedules unique work -> content URI decode -> on-device OCR -> normalized text and search rows -> Room transaction/checkpoint -> offline query -> ranked result IDs -> MediaStore URI loads thumbnail/full image in UI. In Milestone 1.2 the only implemented presentation flow is MainActivity -> LexiFindTheme -> HomeScreen; the indexing flow is a planned architecture, not implemented code.
 
 MediaStore is the source of truth for original media. Room is the source of truth for LexiFind's derived index and processing checkpoints. A content URI can become unreadable or disappear; every read must handle that case.
 

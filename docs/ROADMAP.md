@@ -2,13 +2,13 @@
 
 ## Status convention
 
-Blocked means a stated prerequisite is unavailable; Not started means ready but not begun; In progress requires active implementation; Complete requires all listed acceptance criteria. The Android project shell now exists in android/. Milestone 1 is in progress: sub-milestone 1.1 (Android project initialization and physical-device validation) is complete; architecture/DI and build-workflow foundation work remains. No milestone is complete.
+Blocked means a stated prerequisite is unavailable; Not started means ready but not begun; In progress requires active implementation; Complete requires all listed acceptance criteria. The Android project shell now exists in android/. Milestone 1 is in progress: sub-milestones 1.1 (project initialization/device validation) and 1.2 (architecture/package structure) are complete; DI and build-workflow foundation work remains. No milestone is complete.
 
 ## Milestones and dependencies
 
 | # | Milestone | Status | Depends on |
 |---|---|---|---|
-| 1 | [Project Foundation](../plans/MILESTONE_01_FOUNDATION.md) | In progress: sub-milestone 1.1 complete; remaining foundation work pending | Environment ready |
+| 1 | [Project Foundation](../plans/MILESTONE_01_FOUNDATION.md) | In progress: 1.1 and 1.2 complete; 1.3 DI and 1.4 workflow baseline pending | Environment ready |
 | 2 | [Gallery Access and Discovery](../plans/MILESTONE_02_GALLERY.md) | Not started | 1 |
 | 3 | [Local Database](../plans/MILESTONE_03_DATABASE.md) | Not started | 1; schema informed by 2 |
 | 4 | [On-device OCR](../plans/MILESTONE_04_OCR.md) | Not started | 2, 3 |

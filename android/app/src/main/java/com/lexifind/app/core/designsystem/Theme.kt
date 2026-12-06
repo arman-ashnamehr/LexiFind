@@ -1,4 +1,4 @@
-package com.lexifind.app.ui.theme
+package com.lexifind.app.core.designsystem
 
 import android.app.Activity
 import android.os.Build

@@ -1,6 +1,6 @@
 # Milestone 1 — Project Foundation
 
-**Status:** In progress — sub-milestone 1.1, Android Project Initialization, is complete. Remaining architecture/DI and workflow-baseline sub-milestones are not complete.
+**Status:** In progress — sub-milestones 1.1 and 1.2 are complete. Dependency injection and workflow-baseline sub-milestones remain.
 
 ## Objective
 
@@ -14,8 +14,9 @@ Android Studio, JDK, and Android SDK are now present. Record actual versions and
 
 1. **Environment and version decision:** inspect toolchain; verify official stable compatibility; record SDK/version choices and rationale. Complete for the current project setup.
 2. **Minimal project shell / 1.1 Android Project Initialization:** one app module, Kotlin/Compose entry point, application ID/package, theme, and starter screen generated. Complete: debug APK build, JVM unit test, phone installation, launch/process check, and physical-device instrumentation test passed. The Redmi Note 10 reported MIUI 14 / Android 12 (API 31), rather than the expected Android 13. The Gradle connected-test installer was blocked by MIUI's runtime-permission grant restriction; the generated test APK was installed without grant flags and its runner passed 1 test directly.
-3. **Architecture and DI skeleton:** create only justified packages and Hilt setup; establish test seams without empty speculative layers.
-4. **Build and workflow baseline:** configure required tests/lint/build tasks, ignore local artifacts/secrets, and document repeatable commands.
+3. **1.2 Architecture and package structure:** document package/layer ownership, keep the single app module, place the shared theme in core/designsystem, and place the starter screen in feature/home. Complete: package boundaries documented, no placeholder classes or new dependencies, debug build/unit tests passed, and app reinstalled/launched on the Redmi Note 10.
+4. **1.3 Dependency injection and app graph:** review and introduce Hilt only after owner approval; establish justified bindings/test seams without empty speculative layers.
+5. **1.4 Build and workflow baseline:** configure required tests/lint/build tasks, ignore local artifacts/secrets, and document repeatable commands.
 
 Each sub-milestone is separately reviewed and tested before continuing.
 
