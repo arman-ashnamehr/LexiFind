@@ -5,7 +5,7 @@
 - Native Android app in Kotlin and Jetpack Compose; one application module initially.
 - Vocabulary-focused MVP; local-first, offline-first core search, on-device OCR, incremental indexing, and non-destructive access to originals.
 - Keep presentation, domain, data, image processing, and dependency injection boundaries clear; use feature-oriented packages.
-- Android Studio is not installed. Until the owner confirms the development environment is ready, create documentation and project instructions only. Do not generate app code, create a Gradle project, install dependencies, or assume an SDK/emulator exists.
+- The Android project exists under android/. Do not add features, dependencies, or structural changes beyond the milestone/sub-milestone the owner has authorized. Do not assume an emulator/device exists until verified.
 - Do not upload images or OCR text, modify originals, expose image content in logs, commit secrets, or push/publish. Ask before destructive changes.
 
 ## Working agreement
@@ -20,4 +20,4 @@
 
 ## Current status
 
-Planning and architecture documentation are in preparation. Android Studio setup is a prerequisite for Milestone 1 — Project Foundation. The owner must approve moving to each next milestone.
+The Kotlin/Compose project shell is initialized in android/ as com.lexifind.app. Milestone 1.1 passed build, unit-test, installation, launch, and physical-device validation. The owner must approve moving to each next milestone.

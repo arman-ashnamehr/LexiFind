@@ -17,7 +17,13 @@
 
 ## Version policy
 
-No dependency versions, minSdk, targetSdk, compileSdk, Gradle wrapper, JDK, or Android Studio version is pinned in this planning repository. Android Studio is not installed and environment facts must not be invented. Before Milestone 1 creates the Gradle project:
+The initial Android project now pins versions in android/gradle/libs.versions.toml and the Gradle wrapper. Current generated configuration: Android Gradle Plugin 9.5.3; Gradle 9.9.3; Kotlin Compose plugin 2.2.10; Compose BOM 2026.02.01; minSdk 26; compileSdk and targetSdk 37; Java source/target 11; Gradle daemon JVM criteria Java 25. Android Studio build ID is AI-262.10968.63.2622.17032966. These are observed project values, not a recommendation to upgrade or a claim that every library is current.
+
+Milestone 1.1 was validated on a Xiaomi Redmi Note 10, model M2101K7AG, MIUI 14 / Android 12 (API 31). Debug APK assembly, local unit test, installation, app launch, and the existing one-test instrumented suite passed. Android reported API 31; use that observed value for compatibility notes rather than the initially expected API 33.
+
+AGP 9.0+ enables built-in Kotlin, so this project does not apply the older kotlin-android plugin; the Compose compiler plugin is still applied and aligned to Kotlin 2.2.10. Reassess this setup if AGP/Kotlin versions change.
+
+Before changing dependencies or toolchain versions:
 
 1. Record installed Android Studio, JDK, SDK/platform tools, and available device/emulator versions.
 2. Consult official release/compatibility pages for Android Studio ↔ AGP ↔ Gradle ↔ JDK and each AndroidX/Google library.
@@ -35,7 +41,7 @@ No dependency versions, minSdk, targetSdk, compileSdk, Gradle wrapper, JDK, or A
 - [WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent) — persistent background work guidance.
 - [Room](https://developer.android.com/training/data-storage/room) — persistence guidance.
 
-These references are starting points, not a dependency lockfile. Revalidate at implementation time.
+The official Compose BOM setup page currently shows 2026.09.00 and AndroidX Core release notes list stable core-ktx 1.19.1, while this generated project uses BOM 2026.02.01 and core-ktx 1.10.1. This is not blocking: the project builds. Review these and the other older AndroidX/test-library pins as a deliberate dependency refresh before depending on them in feature work; do not update them blindly.
 
 ## Deferred technology decisions
 
