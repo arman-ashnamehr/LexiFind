@@ -1,6 +1,6 @@
 # Milestone 1 — Project Foundation
 
-**Status:** In progress — sub-milestones 1.1 through 1.4 are complete. The workflow-baseline sub-milestone is 1.5.
+**Status:** Complete — sub-milestones 1.1 through 1.5 are complete.
 
 ## Objective
 
@@ -17,7 +17,7 @@ Android Studio, JDK, and Android SDK are now present. Record actual versions and
 3. **1.2 Architecture and package structure:** document package/layer ownership, keep the single app module, place the shared theme in core/designsystem, and place the starter screen in feature/home. Complete: package boundaries documented, no placeholder classes or new dependencies, debug build/unit tests passed, and app reinstalled/launched on the Redmi Note 10.
 4. **1.3 Dependency management and Hilt:** centralize Hilt/KSP versions, initialize Hilt with the Application and Activity entry points, and verify generated code with build/tests and device launch. Complete: Hilt 2.61 and KSP 2.3.10 are catalog-managed; application and Activity integration compile; no speculative modules, repositories, or use cases were added.
 5. **1.4 Compose design system:** establish branded light/dark Material 3 colors, readable typography, shape and spacing tokens, and previews; apply the tokens to the minimal Home screen without adding product features. Complete: light/dark previews and system theme selection are present; debug build, unit test, and Redmi Note 10 launch/Home-content checks passed.
-6. **1.5 Build and workflow baseline:** configure required tests/lint/build tasks, ignore local artifacts/secrets, and document repeatable commands.
+6. **1.5 Build and workflow baseline:** configure required tests/lint/build tasks, ignore local artifacts/secrets, and document repeatable commands. Complete: AGP lint and the Gradle wrapper tasks for debug, JVM tests, lint, and unsigned release all run; README and testing/workflow docs describe the environment and repeatable PowerShell commands; generated/local/signing files are excluded.
 
 Each sub-milestone is separately reviewed and tested before continuing.
 

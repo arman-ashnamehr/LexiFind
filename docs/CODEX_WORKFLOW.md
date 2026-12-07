@@ -1,8 +1,8 @@
 # Collaborative Codex workflow
 
-## Before code exists
+## Development environment
 
-Android Studio is not installed. First prepare Android Studio, JDK, Android SDK/platform tools, and an emulator or connected device; capture actual versions. Do not create app code or a Gradle project before the owner confirms readiness.
+The Android project exists under `android/`, and the verified development environment and toolchain are recorded in [TECH_STACK.md](TECH_STACK.md). Workstations can differ, so confirm Android Studio, a compatible JDK, Android SDK/platform tools, and an emulator or connected device as needed. Do not assume the current machine's SDK paths or devices are available elsewhere.
 
 ## Per milestone
 

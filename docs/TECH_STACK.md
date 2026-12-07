@@ -17,7 +17,7 @@
 
 ## Version policy
 
-The initial Android project now pins versions in android/gradle/libs.versions.toml and the Gradle wrapper. Current generated configuration: Android Gradle Plugin 9.5.3; Gradle 9.9.3; Kotlin Compose plugin 2.2.10; Compose BOM 2026.02.01; minSdk 26; compileSdk and targetSdk 37; Java source/target 11; Gradle daemon JVM criteria Java 25. Android Studio build ID is AI-262.10968.63.2622.17032966. These are observed project values, not a recommendation to upgrade or a claim that every library is current.
+The initial Android project now pins versions in android/gradle/libs.versions.toml and the Gradle wrapper. Current generated configuration: Android Gradle Plugin 9.5.3; Gradle 9.9.3; Kotlin Compose plugin 2.2.10; Compose BOM 2026.02.01; minSdk 26; compileSdk and targetSdk 37; Java source/target 11; Gradle daemon JVM criteria Java 25. The verified workstation uses Windows build 10.0.26300 (as reported by ADB), Android Studio AI-262.10968.63.2623.17128235, JDK 25.0.5.1, Android SDK platform android-37.0, Build Tools 36.0.0, Platform Tools/ADB 37.0.3, and the Android Emulator package. These are observed project/workstation values, not a recommendation to upgrade or a claim that every library is current.
 
 Milestone 1.1 was validated on a Xiaomi Redmi Note 10, model M2101K7AG, MIUI 14 / Android 12 (API 31). Debug APK assembly, local unit test, installation, app launch, and the existing one-test instrumented suite passed. Android reported API 31; use that observed value for compatibility notes rather than the initially expected API 33.
 
