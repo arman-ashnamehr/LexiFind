@@ -1,6 +1,6 @@
 # Milestone 1 — Project Foundation
 
-**Status:** In progress — sub-milestones 1.1, 1.2, and 1.3 are complete. The workflow-baseline sub-milestone remains.
+**Status:** In progress — sub-milestones 1.1 through 1.4 are complete. The workflow-baseline sub-milestone is 1.5.
 
 ## Objective
 
@@ -16,7 +16,8 @@ Android Studio, JDK, and Android SDK are now present. Record actual versions and
 2. **Minimal project shell / 1.1 Android Project Initialization:** one app module, Kotlin/Compose entry point, application ID/package, theme, and starter screen generated. Complete: debug APK build, JVM unit test, phone installation, launch/process check, and physical-device instrumentation test passed. The Redmi Note 10 reported MIUI 14 / Android 12 (API 31), rather than the expected Android 13. The Gradle connected-test installer was blocked by MIUI's runtime-permission grant restriction; the generated test APK was installed without grant flags and its runner passed 1 test directly.
 3. **1.2 Architecture and package structure:** document package/layer ownership, keep the single app module, place the shared theme in core/designsystem, and place the starter screen in feature/home. Complete: package boundaries documented, no placeholder classes or new dependencies, debug build/unit tests passed, and app reinstalled/launched on the Redmi Note 10.
 4. **1.3 Dependency management and Hilt:** centralize Hilt/KSP versions, initialize Hilt with the Application and Activity entry points, and verify generated code with build/tests and device launch. Complete: Hilt 2.61 and KSP 2.3.10 are catalog-managed; application and Activity integration compile; no speculative modules, repositories, or use cases were added.
-5. **1.4 Build and workflow baseline:** configure required tests/lint/build tasks, ignore local artifacts/secrets, and document repeatable commands.
+5. **1.4 Compose design system:** establish branded light/dark Material 3 colors, readable typography, shape and spacing tokens, and previews; apply the tokens to the minimal Home screen without adding product features. Complete: light/dark previews and system theme selection are present; debug build, unit test, and Redmi Note 10 launch/Home-content checks passed.
+6. **1.5 Build and workflow baseline:** configure required tests/lint/build tasks, ignore local artifacts/secrets, and document repeatable commands.
 
 Each sub-milestone is separately reviewed and tested before continuing.
 

@@ -20,4 +20,4 @@
 
 ## Current status
 
-The Kotlin/Compose project shell is initialized in android/ as com.lexifind.app. Milestones 1.1, 1.2, and 1.3 are complete. Do not begin Milestone 1.4 or later until the owner approves it.
+The Kotlin/Compose project shell is initialized in android/ as com.lexifind.app. Milestones 1.1 through 1.4 are complete. Do not begin Milestone 1.5 or later until the owner approves it.
