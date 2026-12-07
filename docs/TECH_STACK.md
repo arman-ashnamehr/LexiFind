@@ -11,7 +11,7 @@
 | OCR | Google ML Kit Text Recognition v2, Latin first | Compare bundled vs Play Services delivered model. Bundled is immediately available offline and increases app size; unbundled is smaller but model availability/download must be handled. |
 | Background work | WorkManager | Persistent deferrable work, unique work, constraints, progress, and retry; not exact-time scheduling. |
 | Async | Kotlin Coroutines and Flow | Structured concurrency, cancellation, observable state. |
-| DI | Hilt | Add when application graph is established; keep test seams explicit. |
+| DI | Hilt 2.61 with KSP 2.3.10 | Hilt is initialized at the Android application and Activity boundaries; use it for real object-graph wiring as repositories and features are implemented. |
 | Images | Coil | Load content URIs in Compose; avoid retaining decoded full-size bitmaps. |
 | Tests | JUnit plus AndroidX/Compose/Room/WorkManager testing as needed | Prefer JVM tests for pure rules and device tests for framework behavior. |
 
@@ -22,6 +22,10 @@ The initial Android project now pins versions in android/gradle/libs.versions.to
 Milestone 1.1 was validated on a Xiaomi Redmi Note 10, model M2101K7AG, MIUI 14 / Android 12 (API 31). Debug APK assembly, local unit test, installation, app launch, and the existing one-test instrumented suite passed. Android reported API 31; use that observed value for compatibility notes rather than the initially expected API 33.
 
 AGP 9.0+ enables built-in Kotlin, so this project does not apply the older kotlin-android plugin; the Compose compiler plugin is still applied and aligned to Kotlin 2.2.10. Reassess this setup if AGP/Kotlin versions change.
+
+Milestone 1.3 adds Hilt 2.61 and KSP 2.3.10 through the version catalog. Hilt provides the Android dependency-injection runtime and generated application component. KSP runs Hilt's compiler to generate the component and related code without kapt. The app applies Hilt's Gradle plugin, registers the `@HiltAndroidApp` Application, and marks Android injection entry points such as `MainActivity` with `@AndroidEntryPoint`. The Kotlin Compose compiler plugin remains aligned to the existing Kotlin 2.2.10 configuration; no `org.jetbrains.kotlin.android` plugin is applied under AGP 9 built-in Kotlin.
+
+Compatibility was checked against official documentation on 2026-12-07: Dagger documents stable Hilt KSP support from Dagger 2.60 and KSP 2.3.9; Android's AGP 9 upgrade guidance requires Hilt 2.59.2+ and KSP 2.3.6+; KSP 2.3.10 includes an AGP 9 built-in Kotlin R-class resolution fix. These choices preserve the existing AGP, Gradle, Kotlin, Compose BOM, and Java toolchain versions.
 
 Before changing dependencies or toolchain versions:
 
@@ -40,6 +44,10 @@ Before changing dependencies or toolchain versions:
 - [ML Kit model installation paths](https://developers.google.com/ml-kit/tips/installation-paths) — bundled versus Play Services model trade-off.
 - [WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent) — persistent background work guidance.
 - [Room](https://developer.android.com/training/data-storage/room) — persistence guidance.
+- [Dagger Hilt Gradle setup](https://dagger.dev/hilt/gradle-setup) — Hilt Android plugin/runtime/compiler configuration.
+- [Dagger KSP support](https://dagger.dev/dev-guide/ksp.html) — stable Dagger/Hilt code generation support with KSP.
+- [Android AGP 9 upgrade guidance](https://developer.android.com/agents/skills/build-system/agp/agp-9-upgrade/skill) — minimum KSP and Hilt versions for AGP 9.
+- [KSP 2.3.10 release](https://github.com/google/ksp/releases/tag/2.3.10) — AGP 9 built-in Kotlin R-class resolution fix.
 
 The official Compose BOM setup page currently shows 2026.09.00 and AndroidX Core release notes list stable core-ktx 1.19.1, while this generated project uses BOM 2026.02.01 and core-ktx 1.10.1. This is not blocking: the project builds. Review these and the other older AndroidX/test-library pins as a deliberate dependency refresh before depending on them in feature work; do not update them blindly.
 

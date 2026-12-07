@@ -35,7 +35,7 @@ Use pragmatic Clean Architecture inside one Gradle application module. Keep doma
         image/             Image detail/preview UI
         vocabulary/        Vocabulary-oriented presentation and behavior
         settings/          Privacy, permissions, and index management UI
-      di/                  Dependency graph wiring (introduced in 1.3)
+      di/                  Dependency graph wiring (Hilt application root introduced in 1.3)
 
 This is the approved package map, not a requirement to create empty source directories. At the end of Milestone 1.2, actual code uses core/designsystem and feature/home; other packages are created when a real class or interface belongs there. Keep app/src/main/res, AndroidManifest.xml, app/src/test, and app/src/androidTest in their conventional Android locations.
 
@@ -46,7 +46,7 @@ This is the approved package map, not a requirement to create empty source direc
 - **Data:** local persistence, MediaStore, and preferences adapters provide data. Repository implementations map those sources to domain models and fulfill interfaces declared in domain/repository.
 - **Processing:** scanner, OCR, and indexing coordinate image work. Processing consumes media through platform adapters, applies bounded work and state transitions, and persists through domain contracts; workers are Android entry points that invoke use cases rather than owning business policy.
 - **Core:** shared infrastructure used across features. Android-specific permission integration stays behind a boundary; domain receives simple permission/access values rather than Android permission APIs.
-- **DI:** the composition root wires implementations to interfaces in Milestone 1.3. Hilt is intentionally not part of Milestone 1.2.
+- **DI:** Hilt is initialized at the Android boundary: `di/LexiFindApplication.kt` uses `@HiltAndroidApp`, and Android components that need graph access use `@AndroidEntryPoint`. The Hilt Gradle plugin and KSP generate the application component. As real dependencies are introduced, the graph may wire data implementations to domain contracts and provide processing/use-case collaborators to features or Android workers. No repositories, use cases, Hilt modules, or application bindings are implemented yet; avoid speculative bindings. Hilt remains outside domain rules.
 
 Dependencies point inward: feature and processing entry points call domain use cases; data and platform-processing adapters implement domain contracts. Domain depends only on Kotlin-level code. Compose, Android framework APIs, Room, MediaStore, ML Kit, WorkManager, and DI frameworks stay outside domain rules.
 
